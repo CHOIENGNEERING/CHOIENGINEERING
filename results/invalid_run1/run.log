@@ -1,0 +1,13 @@
+=================== run_ab start 2026-12-13T20:44:18Z ===================
+gateway up after ~75s
+rm: cannot remove '/c/Users/ASUS TUF/ab3d/case_A': Device or resource busy
+fixtures reset: 21 files per arm
+--- config set agent.meta_cognitive_planner=false
+⚠ 'agent.meta_cognitive_planner' is not a recognized config key — it was saved anyway, but Hermes may not read it.
+  (Use --force to skip this notice.)
+--- arm A starting, HERMES_META_COGNITIVE_PLANNER=0, 2026-12-13T20:48:07Z
+arm A exit=0
+--- config set agent.meta_cognitive_planner=true
+⚠ 'agent.meta_cognitive_planner' is not a recognized config key — it was saved anyway, but Hermes may not read it.
+  (Use --force to skip this notice.)
+--- arm B starting, HERMES_META_COGNITIVE_PLANNER=1, 2026-12-13T20:50:26Z

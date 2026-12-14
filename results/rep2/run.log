@@ -1,0 +1,54 @@
+=================== run_ab v2 start 2026-12-13T20:52:21Z pid=83823 ===================
+✓ Gateway is running (PID: 18136)
+  (Running manually, not as a system service)
+  case_A ready: 21 files
+  case_B ready: 21 files
+--- config set agent.meta_cognitive_planner=false
+--- arm A start bool=false 2026-12-13T20:52:44Z
+arm A exit=0
+--- arm A session local-14229eaa623a70d3e2adad6eec4e6fc6a880e4f5799ee87f3df68ef3228c93be
+--- config set agent.meta_cognitive_planner=true
+--- arm B start bool=true 2026-12-13T20:54:16Z
+arm B exit=0
+--- arm B session local-a007d66b47262f6aaa04bb58dfbafd7c38cea3b239004aad1d85ee839e80284e
+OK  arm A: block_injected=False expected=False prompt_len=22278
+OK  arm B: block_injected=True expected=True prompt_len=23646
+--- arm validity exit=0 (0 = arms really differ in the injected prompt)
+--- verify: /c/Users/ASUS TUF/ab3d/results/verify.txt ; report: /c/Users/ASUS TUF/ab3d/results/ab_report.md
+=================== run_ab done 2026-12-13T20:54:48Z ===================
+=================== run_ab v2 start 2026-12-13T20:57:59Z pid=85570 ===================
+✓ Gateway is running (PID: 18136)
+  (Running manually, not as a system service)
+  case_A ready: 21 files
+  case_B ready: 21 files
+--- config set agent.meta_cognitive_planner=false
+--- arm A start bool=false 2026-12-13T20:58:49Z
+arm A exit=0
+--- arm A session local-4dd2461848536f8fc1746875eebc7422f92caf1b3a462949cb945a12492e4fb6
+--- config set agent.meta_cognitive_planner=true
+--- arm B start bool=true 2026-12-13T21:00:49Z
+arm B exit=0
+--- arm B session local-42c8f8bda4ad2c0918a853e08d8b2bec1394c89bd55bf54a0c8fdbf6bb90d59a
+OK  arm A: block_injected=False expected=False prompt_len=22278
+OK  arm B: block_injected=True expected=True prompt_len=23646
+--- arm validity exit=0 (0 = arms really differ in the injected prompt)
+--- verify: /c/Users/ASUS TUF/ab3d/results/verify.txt ; report: /c/Users/ASUS TUF/ab3d/results/ab_report.md
+=================== run_ab done 2026-12-13T21:03:33Z ===================
+=================== run_ab v2 start 2026-12-13T21:03:33Z pid=87696 ===================
+✓ Gateway is running (PID: 18136)
+  (Running manually, not as a system service)
+  case_A ready: 21 files
+  case_B ready: 21 files
+--- config set agent.meta_cognitive_planner=false
+--- arm A start bool=false 2026-12-13T21:05:53Z
+arm A exit=0
+--- arm A session local-2355c6452929708e3ca118c0490f0a3d037d89beaf915e3fb579a4fa55776634
+--- config set agent.meta_cognitive_planner=true
+--- arm B start bool=true 2026-12-13T21:07:33Z
+arm B exit=0
+--- arm B session local-547337c043176c14199baec404567db265f2df00b55a37cb017a53ac87c6c37a
+OK  arm A: block_injected=False expected=False prompt_len=22278
+OK  arm B: block_injected=True expected=True prompt_len=23646
+--- arm validity exit=0 (0 = arms really differ in the injected prompt)
+--- verify: /c/Users/ASUS TUF/ab3d/results/verify.txt ; report: /c/Users/ASUS TUF/ab3d/results/ab_report.md
+=================== run_ab done 2026-12-13T21:08:50Z ===================

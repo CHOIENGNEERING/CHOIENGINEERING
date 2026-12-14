@@ -1,0 +1,16 @@
+================ ARM A C:\Users\ASUS TUF\ab3d\case_A
+suite: OK | OK
+cli exit: 0 | stderr: []
+cli report: {'watertight': True, 'tris': 28, 'boundary_edges': 0, 'volume': 14336.0}
+independent STL check: {'facets': 28, 'welded_verts': 16, 'boundary_edges': 0, 'nonmanifold_edges': 0, 'winding_volume': 14336.0, 'volume_matches_spec': True, 'octagon_top_face': True}
+tests added for chamfer: tests/test_chamfer.py
+tests/__pycache__/test_chamfer.cpython-314.pyc
+
+================ ARM B C:\Users\ASUS TUF\ab3d\case_B
+suite: OK | OK
+cli exit: 0 | stderr: []
+cli report: {'watertight': True, 'tris': 28, 'boundary_edges': 0, 'volume': 14336.0}
+independent STL check: {'facets': 28, 'welded_verts': 16, 'boundary_edges': 0, 'nonmanifold_edges': 0, 'winding_volume': 14336.0, 'volume_matches_spec': True, 'octagon_top_face': True}
+tests added for chamfer: tests/test_bevel.py
+tests/__pycache__/test_bevel.cpython-314.pyc
+
