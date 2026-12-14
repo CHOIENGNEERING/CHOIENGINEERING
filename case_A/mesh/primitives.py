@@ -1,6 +1,6 @@
 """Primitive solids. Winding is counter-clockwise seen from outside (positive volume)."""
 
-from mesh.mesh import Mesh
+from mesh.mesh import Mesh, extrude_profile
 
 
 def box(size=(20.0, 12.0, 8.0), center=(0.0, 0.0, 0.0), name="box"):
@@ -27,17 +27,9 @@ def box(size=(20.0, 12.0, 8.0), center=(0.0, 0.0, 0.0), name="box"):
 
 
 def prism(profile, height, center=(0.0, 0.0, 0.0), name="prism"):
-    """Extrude a closed counter-clockwise XY profile (list of (x, y)) along +Z."""
-    h = float(height)
-    n = len(profile)
-    if n < 3:
-        raise ValueError("profile needs at least 3 points")
-    verts = [(float(x), float(y), -h / 2.0) for x, y in profile]
-    verts += [(float(x), float(y), h / 2.0) for x, y in profile]
-    faces = [tuple(range(n - 1, -1, -1)), tuple(range(n, 2 * n))]  # bottom, top
-    for i in range(n):
-        j = (i + 1) % n
-        faces.append((i, j, j + n, i + n))
-    m = Mesh(verts, faces, name=name)
-    m.translate(center)
-    return m
+    """Extrude a closed counter-clockwise XY profile (list of (x, y)) along +Z.
+
+    Single-layer case of :func:`mesh.mesh.extrude_profile`, which owns the
+    extrusion logic for both this function and the sliced chamfer.
+    """
+    return extrude_profile(profile, height, 1, center, name)

@@ -1,7 +1,6 @@
 """Edge bevels. See docs/geometry.md#chamfer."""
 
-from mesh.mesh import Mesh
-from mesh.primitives import prism
+from mesh.mesh import extrude_profile
 
 
 def _octagon(w, d, r):
@@ -12,30 +11,6 @@ def _octagon(w, d, r):
         (x0 + r, y0), (x1 - r, y0), (x1, y0 + r), (x1, y1 - r),
         (x1 - r, y1), (x0 + r, y1), (x0, y1 - r), (x0, y0 + r),
     ]
-
-
-def _sliced_prism(profile, height, layers, center, name):
-    """Extrude a CCW profile in *layers* coplanar Z-slices, keeping the caps as n-gons.
-
-    Slicing in Z (rather than inserting points along the profile) is what lets
-    *segments* > 1 split a chamfer into coplanar facets without putting collinear
-    vertices on the cap outlines, where fan triangulation would make zero-area
-    triangles.
-    """
-    h = float(height)
-    n = len(profile)
-    verts = []
-    for j in range(layers + 1):
-        z = -h / 2.0 + h * j / layers
-        verts.extend((float(x), float(y), z) for x, y in profile)
-    faces = [tuple(range(n - 1, -1, -1)), tuple(range(layers * n, layers * n + n))]
-    for j in range(layers):
-        for i in range(n):
-            k = (i + 1) % n
-            faces.append((j * n + i, j * n + k, (j + 1) * n + k, (j + 1) * n + i))
-    m = Mesh(verts, faces, name=name)
-    m.translate(center)
-    return m
 
 
 def chamfer_box(size=(20.0, 12.0, 8.0), r=1.0, segments=1, center=(0.0, 0.0, 0.0)):
@@ -62,6 +37,4 @@ def chamfer_box(size=(20.0, 12.0, 8.0), r=1.0, segments=1, center=(0.0, 0.0, 0.0
     segments = int(segments)
 
     profile = _octagon(w, d, r)
-    if segments == 1:
-        return prism(profile, h, center=center, name="bracket_chamfer")
-    return _sliced_prism(profile, h, segments, center, "bracket_chamfer")
+    return extrude_profile(profile, h, segments, center, "bracket_chamfer")

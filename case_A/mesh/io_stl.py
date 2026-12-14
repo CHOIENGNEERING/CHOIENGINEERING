@@ -1,13 +1,18 @@
 """ASCII STL read/write. Binary STL is deliberately unsupported (see docs/export.md)."""
 
+from mesh.mesh import tri_normal
+
 
 def write_ascii(mesh, path):
     lines = [f"solid {mesh.name}"]
     for a, b, c in mesh.triangulate():
         va, vb, vc = mesh.verts[a], mesh.verts[b], mesh.verts[c]
-        nx = (vb[1] - va[1]) * (vc[2] - va[2]) - (vb[2] - va[2]) * (vc[1] - va[1])
-        ny = (vb[2] - va[2]) * (vc[0] - va[0]) - (vb[0] - va[0]) * (vc[2] - va[2])
-        nz = (vb[0] - va[0]) * (vc[1] - va[1]) - (vb[1] - va[1]) * (vc[0] - va[0])
+        try:
+            nx, ny, nz = tri_normal(va, vb, vc)
+        except ValueError:
+            # Degenerate facet: STL allows a zero normal, readers fall back to the
+            # winding. Mesh.validate() reports these before export.
+            nx = ny = nz = 0.0
         lines.append(f"  facet normal {nx:.6e} {ny:.6e} {nz:.6e}")
         lines.append("    outer loop")
         for v in (va, vb, vc):

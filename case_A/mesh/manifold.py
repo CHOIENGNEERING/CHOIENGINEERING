@@ -1,14 +1,15 @@
-"""Watertightness (manifold) checks over triangulated connectivity."""
+"""Watertightness (manifold) checks over triangulated connectivity.
+
+Edge counting itself lives in :mod:`mesh.mesh` (the kernel's single exit for
+triangle topology); this module only turns the counts into a report.
+"""
+
+from mesh.mesh import edge_counts as _kernel_edge_counts
 
 
 def edge_counts(mesh):
     """Count undirected edges across triangles. Keys are sorted vertex-index pairs."""
-    counts = {}
-    for a, b, c in mesh.triangulate():
-        for i, j in ((a, b), (b, c), (c, a)):
-            key = (i, j) if i < j else (j, i)
-            counts[key] = counts.get(key, 0) + 1
-    return counts
+    return _kernel_edge_counts(mesh.triangulate())
 
 
 def report(mesh):
